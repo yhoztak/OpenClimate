@@ -84,8 +84,12 @@ it("serialises params into the query string", async () => {
     {}
   );
   expect(seen[0].method).toBe("POST");
+  // axios 1.x omits null params (0.28 sent "empty="). Only
+  // adminAPI/connections.ts queryConnections defaults params to null, and it
+  // has no callers; ACA-Py treats an absent filter as "no filter", so
+  // omitting is the intended behaviour.
   expect(seen[0].url).toBe(
-    "/connections/create-invitation?alias=Single-Use+Invitation&auto_accept=false&multi_use=true&did=did:sov:abc&empty="
+    "/connections/create-invitation?alias=Single-Use+Invitation&auto_accept=false&multi_use=true&did=did:sov:abc"
   );
 });
 
